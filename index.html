@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stopwatch</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #333;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 320px;
+        }
+        h2 {
+            color: #ffcc00;
+            margin-bottom: 20px;
+        }
+        #display {
+            font-size: 3em;
+            margin: 20px 0;
+            color: #00ffcc;
+            letter-spacing: 2px;
+            transition: color 0.5s ease;
+        }
+        .buttons button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 16px;
+        }
+        .buttons button:hover {
+            background: #ff9f43;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Stopwatch</h2>
+        <div id="display">00:00:00</div>
+        <div class="buttons">
+            <button id="startBtn">Start</button>
+            <button id="stopBtn">Stop</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let timer;
+        let seconds = 0;
+        let isRunning = false;
+
+        function updateDisplay() {
+            const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+            const secs = String(seconds % 60).padStart(2, '0');
+            const display = document.getElementById('display');
+            display.textContent = `${hrs}:${mins}:${secs}`;
+
+            // Cycle colors every second
+            const colors = ['#ff6b6b', '#ffcc00', '#00ffcc', '#6c5ce7', '#f368e0'];
+            display.style.color = colors[seconds % colors.length];
+        }
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            if (!isRunning) {
+                isRunning = true;
+                timer = setInterval(() => {
+                    seconds++;
+                    updateDisplay();
+                }, 1000);
+            }
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', () => {
+            clearInterval(timer);
+            isRunning = false;
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            clearInterval(timer);
+            seconds = 0;
+            isRunning = false;
+            updateDisplay();
+        });
+
+        updateDisplay();
+    </script>
+</body>
+</html>
